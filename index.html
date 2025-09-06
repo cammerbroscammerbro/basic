@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YouTube Downloader</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin: 40px; }
+    input { padding: 10px; width: 60%; }
+    button { padding: 10px 20px; margin-top: 10px; }
+    .video-info { margin-top: 30px; }
+    .formats { margin-top: 20px; }
+    .formats a { display: block; margin: 10px; padding: 10px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+    .formats a:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>📥 YouTube Downloader</h1>
+
+  <form method="POST">
+    <input type="text" name="url" placeholder="Paste YouTube link here">
+    <br>
+    <button type="submit">Get Download Links</button>
+  </form>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  {% if info %}
+    <div class="video-info">
+      <h2>{{ info.title }}</h2>
+      <img src="{{ info.thumbnail }}" width="320">
+    </div>
+
+    <div class="formats">
+      <h3>Download Options</h3>
+      {% for f in formats %}
+        <a href="/download?url={{ f.url }}" target="_blank">
+          {{ f.quality }} ({{ f.ext }})
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</body>
+</html>
